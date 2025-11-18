@@ -1,3 +1,4 @@
+from typing import Optional
 from prompt_toolkit import Application
 from prompt_toolkit.key_binding import KeyBindings
 from prompt_toolkit.layout import Layout, HSplit, Window
@@ -10,7 +11,7 @@ class InteractiveTodoList:
     """Interactive todo list with keyboard navigation."""
 
     def __init__(self) -> None:
-        self.tasks: list[tuple[int, str, bool]] = []
+        self.tasks: list[tuple[int, str, bool, Optional[str]]] = []
         self.selected_index: int = 0
         self.kb = KeyBindings()
         self._setup_key_bindings()
@@ -55,15 +56,20 @@ class InteractiveTodoList:
 
         lines = [("", "Open Tasks (↑↓ to navigate, ENTER to toggle, ESC to exit)\n\n")]
 
-        for i, (task_id, task, completed) in enumerate(self.tasks):
+        for i, (task_id, task, completed, due_date) in enumerate(self.tasks):
             prefix = "→ " if i == self.selected_index else "  "
             status = "✓" if completed else "○"
             style = "fg:green" if completed else ""
 
+            # Add due date if present
+            task_with_date = task
+            if due_date:
+                task_with_date = f"{task} (due: {due_date})"
+
             if i == self.selected_index:
-                lines.append(("reverse", f"{prefix}[{status}] {task}\n"))
+                lines.append(("reverse", f"{prefix}[{status}] {task_with_date}\n"))
             else:
-                lines.append((style, f"{prefix}[{status}] {task}\n"))
+                lines.append((style, f"{prefix}[{status}] {task_with_date}\n"))
 
         return FormattedText(lines)
 

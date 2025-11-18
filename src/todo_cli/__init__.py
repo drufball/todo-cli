@@ -1,6 +1,6 @@
 import typer
 from typing import Optional
-from todo_cli.database import add_task
+from todo_cli.database import add_task, get_tasks
 from todo_cli.interactive import show_interactive_list
 
 app = typer.Typer()
@@ -14,7 +14,15 @@ def add(task: str = typer.Argument(..., help="The task to add to your todo list"
         task: The task description to add
     """
     task_id = add_task(task)
-    typer.echo(f"Task added with ID: {task_id}")
+
+    # Get the task to show the due date if one was detected
+    tasks = get_tasks(show_completed=True)
+    added_task = next((t for t in tasks if t[0] == task_id), None)
+
+    if added_task and added_task[3]:  # due_date is the 4th element
+        typer.echo(f"Task added with ID: {task_id} (due date: {added_task[3]})")
+    else:
+        typer.echo(f"Task added with ID: {task_id}")
 
 
 @app.command()
