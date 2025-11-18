@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "nl-dates",
     "prompt-toolkit>=3.0.52",
     "typer>=0.20.0",
 ]
@@ -18,3 +19,6 @@ todo-cli = "todo_cli:main"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.uv.sources]
+nl-dates = { git = "https://github.com/drufball/nl-dates.git" }
