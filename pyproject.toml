@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-todo-cli = "todo_cli:main"
+todo = "todo_cli:main"
 
 [build-system]
 requires = ["hatchling"]
