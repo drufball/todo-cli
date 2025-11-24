@@ -1,13 +1,7 @@
 #!/bin/bash
 
-# Prompt for customer name
-read -p "Enter customer name: " customer_name
-
-# Validate customer name is not empty
-if [ -z "$customer_name" ]; then
-    echo "Error: Customer name cannot be empty"
-    exit 1
-fi
+# Get customer name from positional argument
+customer_name="$1"
 
 # Delete folders (silently skip if they don't exist)
 rm -rf .cursor
@@ -22,8 +16,9 @@ rm -f tessl.json
 
 echo "Cleanup complete!"
 
-# Create and checkout new branch
-branch_name="demo-${customer_name}"
-git checkout -b "$branch_name"
-
-echo "Created and checked out branch: $branch_name"
+# Create and checkout new branch only if customer name was provided
+if [ -n "$customer_name" ]; then
+    branch_name="demo-${customer_name}"
+    git checkout -b "$branch_name"
+    echo "Created and checked out branch: $branch_name"
+fi
